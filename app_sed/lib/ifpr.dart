@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import './page_indicator.dart';
+//import './pagebody.dart';
 
 class IFPR extends StatefulWidget {
   @override
@@ -12,9 +14,9 @@ class _IfprState extends State<IFPR> {
   int _page = 0;
 
   final List<Widget> _listapaginas = [
-    Text('page 1'),
-    Text('page 2'),
-    Text('page 3'),
+    //pageBody(imgUrl, title, description), TENHO Q ARRUMAR ESSA BOMBA AINDA
+    //pageBody(imgUrl, title, description), TENHO Q ARRUMAR ESSA BOMBA AINDA
+    //pageBody(imgUrl, title, description), TENHO Q ARRUMAR ESSA BOMBA AINDA
   ];
 
   void _changeStep(bool nextPage) {
@@ -41,6 +43,7 @@ class _IfprState extends State<IFPR> {
       appBar: AppBar(title: Text('IFPR')),
       body: PageView.builder(
         controller: _ifprController,
+        physics: NeverScrollableScrollPhysics(),
         itemCount: _listapaginas.length,
         itemBuilder: (context, index) {
           return _listapaginas[index];
@@ -53,6 +56,9 @@ class _IfprState extends State<IFPR> {
             onPressed: () => _changeStep(false),
             child: Text("Anterior"),
           ),
+          pageIndicator(_page == 0),
+          pageIndicator(_page == 1),
+          pageIndicator(_page == 2),
           TextButton(
             onPressed: () => _changeStep(true),
             child: Text("Próximo"),
